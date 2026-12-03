@@ -69,3 +69,8 @@ A1. Toolchain: TypeScript 7.x (native compiler) and oxlint replace "TypeScript 6
 A2. TS 7 hard-errors on options deprecated in TS 6, so never use baseUrl or ignoreDeprecations. The "@/" alias uses `paths` only, relative to the tsconfig file.
 A3. The quality gates use the template scripts: `npm.cmd run build` (tsc -b && vite build) and `npm.cmd run lint` (oxlint). The brief's rule against reading or writing ref.current during render and against synchronous setState in effects still applies, but oxlint may not enforce it, so you must self-review for it. Show me .oxlintrc.json and propose which built-in React and hooks rule sets to enable. Do not change it until I approve.
 A4. Everything else in the brief stands. Do not start Step 1 until I say "go".
+
+## AMENDMENTS 2
+
+A5. Contrast, from the measured table: never use Ink text on Ultramarine (2.23:1); on Ultramarine use Bone text only. Never use Ultramarine or Vermilion as text on Ink. Never use Vermilion as text on Bone or Ultramarine. Vermilion is a mark only.
+A6. Documented exception: the Shoal hero canvas may use a hand-coated cyanotype texture (mottled patches, brush-bristle edges, fine grain). Confined to that canvas, subtle, nowhere else. All other surfaces stay flat. The fish are Bone, not white.

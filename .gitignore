@@ -28,4 +28,5 @@ dist-ssr
 !.env.example
 Thumbs.db
 Desktop.ini
+docs/vendor/
 
