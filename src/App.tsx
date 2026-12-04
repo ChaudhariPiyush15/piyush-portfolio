@@ -1,4 +1,5 @@
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
+import { Hero } from '@/sections/Hero'
 
 interface StubSection {
   readonly id: string
@@ -48,6 +49,8 @@ function App() {
       </a>
 
       <main id="main" tabIndex={-1}>
+        <Hero />
+
         {STUB_SECTIONS.map((section) => (
           <section
             key={section.id}
