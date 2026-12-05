@@ -74,3 +74,9 @@ A4. Everything else in the brief stands. Do not start Step 1 until I say "go".
 
 A5. Contrast, from the measured table: never use Ink text on Ultramarine (2.23:1); on Ultramarine use Bone text only. Never use Ultramarine or Vermilion as text on Ink. Never use Vermilion as text on Bone or Ultramarine. Vermilion is a mark only.
 A6. Documented exception: the Shoal hero canvas may use a hand-coated cyanotype texture (mottled patches, brush-bristle edges, fine grain). Confined to that canvas, subtle, nowhere else. All other surfaces stay flat. The fish are Bone, not white.
+
+## AMENDMENTS 3
+
+A7. The Editions section is removed.
+A8. Contact now lives in the footer.
+A9. The menu has four items.
