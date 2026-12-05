@@ -1,15 +1,29 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { PlateSheetDialog } from '@/components/specimen/PlateSheetDialog'
 import { PLATES, type Plate } from '@/data/projects'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import '@/sections/Plates.css'
 
-function PlateComposition({ plate }: { readonly plate: Plate }) {
+interface PlateCompositionProps {
+  readonly plate: Plate
+  readonly onOpen: (opener: HTMLButtonElement) => void
+}
+
+function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
   switch (plate.type) {
     case 'headline':
       return (
         <div className="plate-comp-headline">
           <div className="plate-headline-crop">
-            <h3 className="plate-title-display plate-headline-poster text-ink">{plate.title}</h3>
+            <h3 className="plate-title-display plate-headline-poster text-ink">
+              <button
+                type="button"
+                onClick={(event) => onOpen(event.currentTarget)}
+                className="plate-title-trigger"
+              >
+                {plate.title}
+              </button>
+            </h3>
           </div>
           <div className="plate-headline-lower">
             <p className="plate-body-copy text-ink">{plate.summary}</p>
@@ -24,7 +38,15 @@ function PlateComposition({ plate }: { readonly plate: Plate }) {
       return (
         <div className="plate-comp-field">
           <div className="plate-field-text">
-            <h3 className="plate-title-display plate-field-title text-bone">{plate.title}</h3>
+            <h3 className="plate-title-display plate-field-title text-bone">
+              <button
+                type="button"
+                onClick={(event) => onOpen(event.currentTarget)}
+                className="plate-title-trigger"
+              >
+                {plate.title}
+              </button>
+            </h3>
             <p className="plate-statement-copy text-bone">{plate.summary}</p>
           </div>
           <div className="plate-screenshot border border-bone">
@@ -37,7 +59,15 @@ function PlateComposition({ plate }: { readonly plate: Plate }) {
       return (
         <div className="plate-comp-scroll">
           <div className="plate-scroll-text">
-            <h3 className="plate-title-display plate-scroll-title text-bone">{plate.title}</h3>
+            <h3 className="plate-title-display plate-scroll-title text-bone">
+              <button
+                type="button"
+                onClick={(event) => onOpen(event.currentTarget)}
+                className="plate-title-trigger"
+              >
+                {plate.title}
+              </button>
+            </h3>
             <p className="plate-body-copy text-ash">{plate.summary}</p>
           </div>
           <div
@@ -63,7 +93,15 @@ function PlateComposition({ plate }: { readonly plate: Plate }) {
             <span className="plate-mono text-graphite">[SCREENSHOT — ANNOTATED FIGURE]</span>
           </div>
           <div>
-            <h3 className="plate-title-display plate-diagram-title text-ink">{plate.title}</h3>
+            <h3 className="plate-title-display plate-diagram-title text-ink">
+              <button
+                type="button"
+                onClick={(event) => onOpen(event.currentTarget)}
+                className="plate-title-trigger"
+              >
+                {plate.title}
+              </button>
+            </h3>
             <p className="plate-body-copy text-ink mb-3">{plate.summary}</p>
             <ol className="plate-diagram-callouts">
               {plate.callouts?.map((callout) => (
@@ -81,7 +119,15 @@ function PlateComposition({ plate }: { readonly plate: Plate }) {
       return (
         <div className="plate-comp-index">
           <div>
-            <h3 className="plate-title-display plate-index-title text-ink">{plate.title}</h3>
+            <h3 className="plate-title-display plate-index-title text-ink">
+              <button
+                type="button"
+                onClick={(event) => onOpen(event.currentTarget)}
+                className="plate-title-trigger"
+              >
+                {plate.title}
+              </button>
+            </h3>
             <p className="plate-body-copy text-ink mb-3">{plate.summary}</p>
             <dl className="plate-index-table">
               {plate.indexRows?.map((row) => (
@@ -104,6 +150,8 @@ export function Plates() {
   const sectionRef = useRef<HTMLElement>(null)
   const plateRefs = useRef<Array<HTMLElement | null>>([])
   const dimRefs = useRef<Array<HTMLDivElement | null>>([])
+  const openerRef = useRef<HTMLButtonElement | null>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   useEffect(() => {
     const plates = plateRefs.current.filter((el): el is HTMLElement => el !== null)
@@ -215,7 +263,13 @@ export function Plates() {
                 </span>
               </header>
 
-              <PlateComposition plate={plate} />
+              <PlateComposition
+                plate={plate}
+                onOpen={(opener) => {
+                  openerRef.current = opener
+                  setOpenIndex(index)
+                }}
+              />
 
               <footer className="plate-caption-row">
                 <p className="plate-mono plate-mono-muted m-0">{plate.caption}</p>
@@ -225,6 +279,14 @@ export function Plates() {
           </Fragment>
         ))}
       </div>
+
+      <PlateSheetDialog
+        plates={PLATES}
+        activeIndex={openIndex}
+        openerRef={openerRef}
+        onSelectIndex={setOpenIndex}
+        onClose={() => setOpenIndex(null)}
+      />
     </section>
   )
 }
