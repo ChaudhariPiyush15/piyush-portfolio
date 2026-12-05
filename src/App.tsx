@@ -4,8 +4,6 @@ import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { CONTACT } from '@/data/contact'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
-import { Contact } from '@/sections/Contact'
-import { Editions } from '@/sections/Editions'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
 
@@ -44,8 +42,6 @@ function App() {
         <About />
         <Plates />
         <CharacterSet />
-        <Editions />
-        <Contact />
       </main>
 
       <div className="w-full" data-surface="bone">
