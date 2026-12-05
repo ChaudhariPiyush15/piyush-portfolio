@@ -65,7 +65,7 @@
   min-width: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 24px;
+  gap: 15px;
   padding: 16px;
 }
 
@@ -427,5 +427,13 @@
 @media (prefers-reduced-motion: reduce) {
   .plate-crop {
     transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+
+  /* Keep the top-right meta label out of the fixed menu trigger's column. */
+  .plate-meta-row {
+    padding-inline-end: calc(var(--spacing) * 21);
   }
 }

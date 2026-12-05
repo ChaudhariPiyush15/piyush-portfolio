@@ -138,6 +138,15 @@
   }
 }
 
+.rdf-root.footer-bleed {
+  --rdf-pad: clamp(24px, 6vw, 96px);
+}
+
+.rdf-root.footer-bleed .rdf-frame::before,
+.rdf-root.footer-bleed .rdf-frame::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
