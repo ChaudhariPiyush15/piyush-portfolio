@@ -5,7 +5,6 @@ export interface ContactLink {
 
 export const CONTACT = {
   email: 'piyushchaudhari5535@gmail.com',
-  emailLines: ['piyushchaudhari5535', '@gmail.com'] as const,
   links: [
     {
       label: 'GitHub',

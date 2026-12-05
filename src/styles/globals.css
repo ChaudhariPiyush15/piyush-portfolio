@@ -147,6 +147,78 @@
   display: none;
 }
 
+.rdf-root.footer-bleed .rdf-logo {
+  min-height: 44px;
+}
+
+.rdf-root.footer-bleed .rdf-col h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link {
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link[href^="mailto:"] {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.rdf-root.footer-bleed .rdf-link:hover {
+  color: var(--color-ultramarine);
+}
+
+.rdf-root.footer-bleed .rdf-link:hover::before {
+  background-color: var(--color-ultramarine);
+}
+
+.rdf-root.footer-bleed .rdf-social a {
+  width: 44px;
+  height: 44px;
+}
+
+.rdf-root.footer-bleed .rdf-bar {
+  padding-right: 104px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link:focus-visible,
+.rdf-root.footer-bleed .rdf-logo:focus-visible,
+.rdf-root.footer-bleed .rdf-social a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .rdf-root.footer-bleed .rdf-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-right: 104px;
+  }
+}
+
+@media (min-width: 768px) {
+  .rdf-root.footer-bleed .rdf-bar {
+    padding-right: 168px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

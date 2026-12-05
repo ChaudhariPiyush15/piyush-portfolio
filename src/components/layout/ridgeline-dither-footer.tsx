@@ -10,6 +10,7 @@
 // nothing fetched: the faces come from the host page or the fallback stacks.
 
 import * as React from "react"
+import { scrollTo } from "@/lib/lenis"
 
 export interface RidgelinePalette {
   /** The footer background, and the colour the mist dissolves into. */
@@ -28,7 +29,7 @@ export interface RidgelinePalette {
 
 export type RidgelineTheme = "evergreen" | "glacier" | "dusk" | "sepia" | "night"
 
-export type RidgelinePreset = "auto" | RidgelineTheme
+export type RidgelinePreset = RidgelineTheme
 
 export interface RidgelineLink {
   label: string
@@ -144,21 +145,6 @@ const PRESETS: RidgelinePresetMap = {
     tones: ["#08100c", "#0c1c14", "#123224", "#1a4b33", "#256a48", "#3a8c63", "#62b388"],
   },
 }
-
-const DEFAULT_COLUMNS: RidgelineColumn[] = [
-  {
-    title: "Product",
-    links: [{ label: "How it works" }, { label: "Integrations" }, { label: "Pricing" }, { label: "Security" }],
-  },
-  { title: "Company", links: [{ label: "About us" }, { label: "Careers", badge: "Hiring" }, { label: "Contact" }] },
-  { title: "Legal", links: [{ label: "Privacy Policy" }, { label: "Terms of Service" }, { label: "Compliance" }] },
-]
-
-const DEFAULT_SOCIALS: RidgelineSocial[] = [
-  { icon: "x", href: "https://x.com" },
-  { icon: "instagram", href: "https://instagram.com" },
-  { icon: "linkedin", href: "https://linkedin.com" },
-]
 
 const SOCIAL_NAMES: RidgelineSocialNameMap = {
   x: "X",
@@ -409,14 +395,14 @@ const RDF_CSS = `
 `
 
 export default function RidgelineDitherFooter({
-  name = "Larchwood Labs",
+  name = "",
   brandHref = "#",
   logo,
-  tagline,
-  columns = DEFAULT_COLUMNS,
-  socials = DEFAULT_SOCIALS,
+  tagline = "",
+  columns = [],
+  socials = [],
   copyright,
-  credit = { label: "Makora Studio", href: "#" },
+  credit = null,
   preset = "glacier",
   palette,
   seed = 7,
@@ -443,9 +429,8 @@ export default function RidgelineDitherFooter({
   // so a re-layout never replays it. null until the footer is first seen.
   const revealAt = React.useRef(null as number | null)
   const [inView, setInView] = React.useState(false)
-  const [dark, setDark] = React.useState(false)
 
-  const base = preset === "auto" ? (dark ? PRESETS.night : PRESETS.evergreen) : PRESETS[preset] || PRESETS.evergreen
+  const base = PRESETS[preset] || PRESETS.glacier
   const colors = { ...base, ...(palette || {}) }
   const tones = colors.tones && colors.tones.length >= 2 ? colors.tones : base.tones
   const deep = tones[Math.max(1, tones.length - 2)]
@@ -456,19 +441,6 @@ export default function RidgelineDitherFooter({
     opts.current = { mist, drift, radius, interactive, altimeter }
   }, [mist, drift, radius, interactive, altimeter])
   const key = [seed, layers, pixel, tones.join(",")].join("|")
-
-  // "auto" follows a .dark class on the page, the way 21st and shadcn theme.
-  React.useEffect(() => {
-    if (preset !== "auto") return
-    const read = () => {
-      const root = rootRef.current
-      setDark(document.documentElement.classList.contains("dark") || !!(root && root.closest(".dark")))
-    }
-    read()
-    const mo = new MutationObserver(read)
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    return () => mo.disconnect()
-  }, [preset])
 
   // The reveal starts once, the first time a fifth of the footer is on screen.
   React.useEffect(() => {
@@ -805,7 +777,15 @@ export default function RidgelineDitherFooter({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
-  const line = copyright ?? "© " + CURRENT_YEAR + " " + name + ", Inc. All rights reserved."
+  const line = copyright ?? (name ? "© " + CURRENT_YEAR + " " + name : "© " + CURRENT_YEAR)
+
+  const isExternalHref = (href?: string) => Boolean(href && /^https?:\/\//i.test(href))
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href?: string) => {
+    if (!href || !href.startsWith("#")) return
+    e.preventDefault()
+    scrollTo(href)
+  }
 
   return (
     <footer
@@ -833,24 +813,40 @@ export default function RidgelineDitherFooter({
       <div className="rdf-frame">
         <div className="rdf-top">
           <div className="rdf-brand">
-            <a className="rdf-logo rdf-r" style={{ "--d": 140 } as React.CSSProperties} href={brandHref}>
+            <a
+              className="rdf-logo rdf-r"
+              style={{ "--d": 140 } as React.CSSProperties}
+              href={brandHref}
+              onClick={(e) => handleLinkClick(e, brandHref)}
+              target={isExternalHref(brandHref) ? "_blank" : undefined}
+              rel={isExternalHref(brandHref) ? "noopener noreferrer" : undefined}
+            >
               {logo ?? <RidgeMark />}
               <span>{name}</span>
             </a>
-            {tagline !== "" ? (
+            {tagline ? (
               <p className="rdf-tag rdf-r" style={{ "--d": 230 } as React.CSSProperties}>
-                {tagline ?? "Join thousands of teams already using " + name + " to simplify the way they work."}
+                {tagline}
               </p>
             ) : null}
             {socials.length ? (
               <ul className="rdf-social">
-                {socials.map((s, i) => (
-                  <li key={s.icon + i} className="rdf-r" style={{ "--d": 320 + i * 60 } as React.CSSProperties}>
-                    <a href={s.href || "#"} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
-                      <SocialIcon icon={s.icon} />
-                    </a>
-                  </li>
-                ))}
+                {socials.map((s, i) => {
+                  const external = isExternalHref(s.href)
+                  return (
+                    <li key={s.icon + i} className="rdf-r" style={{ "--d": 320 + i * 60 } as React.CSSProperties}>
+                      <a
+                        href={s.href || "#"}
+                        onClick={(e) => handleLinkClick(e, s.href)}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        aria-label={s.label || SOCIAL_NAMES[s.icon]}
+                      >
+                        <SocialIcon icon={s.icon} />
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             ) : null}
           </div>
@@ -860,14 +856,23 @@ export default function RidgelineDitherFooter({
                 {col.title}
               </h3>
               <ul>
-                {col.links.map((l, li) => (
-                  <li key={l.label} className="rdf-r" style={{ "--d": 330 + ci * 110 + li * 55 } as React.CSSProperties}>
-                    <a className="rdf-link" href={l.href || "#"}>
-                      {l.label}
-                      {l.badge ? <span className="rdf-badge">{l.badge}</span> : null}
-                    </a>
-                  </li>
-                ))}
+                {col.links.map((l, li) => {
+                  const external = isExternalHref(l.href)
+                  return (
+                    <li key={l.label} className="rdf-r" style={{ "--d": 330 + ci * 110 + li * 55 } as React.CSSProperties}>
+                      <a
+                        className="rdf-link"
+                        href={l.href || "#"}
+                        onClick={(e) => handleLinkClick(e, l.href)}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                      >
+                        {l.label}
+                        {l.badge ? <span className="rdf-badge">{l.badge}</span> : null}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </nav>
           ))}
@@ -875,16 +880,14 @@ export default function RidgelineDitherFooter({
         <div className="rdf-bar rdf-r" style={{ "--d": 1250 } as React.CSSProperties}>
           <p>{line}</p>
           {credit ? (
-            <a className="rdf-credit" href={credit.href || "#"}>
-              Made with
-              <svg className="rdf-heart" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"
-                />
-              </svg>
-              <span className="rdf-sr">love</span>
-              by {credit.label}
+            <a
+              className="rdf-credit"
+              href={credit.href || "#"}
+              onClick={(e) => handleLinkClick(e, credit.href)}
+              target={isExternalHref(credit.href) ? "_blank" : undefined}
+              rel={isExternalHref(credit.href) ? "noopener noreferrer" : undefined}
+            >
+              {credit.label}
             </a>
           ) : null}
         </div>

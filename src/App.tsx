@@ -9,6 +9,14 @@ import { Plates } from '@/sections/Plates'
 
 const FOOTER_COLUMNS = [
   {
+    title: 'Index',
+    links: [
+      { label: 'About', href: '#about' },
+      { label: 'Plates', href: '#plates' },
+      { label: 'Character Set', href: '#character-set' },
+    ],
+  },
+  {
     title: 'Contact',
     links: [{ label: CONTACT.email, href: `mailto:${CONTACT.email}` }],
   },
@@ -44,16 +52,18 @@ function App() {
         <CharacterSet />
       </main>
 
-      <div className="w-full" data-surface="bone">
+      <div id="contact" className="w-full" data-surface="bone">
         <RidgelineDitherFooter
           preset="glacier"
           palette={FOOTER_PALETTE}
           seed={23}
           ridges={7}
+          altimeter={false}
           maxWidth="100%"
           height="100svh"
           className="footer-bleed"
           name="Piyush Chaudhari"
+          brandHref="#hero"
           tagline=""
           columns={FOOTER_COLUMNS}
           socials={FOOTER_SOCIALS}
