@@ -10,6 +10,7 @@
   --color-graphite: #3A3733;
   --color-ink: #121110;
   --color-ink-soft: #1E1C1A;
+  --color-prussian: #0C1A33;
   --color-ash: #A8A296;
   --color-ultramarine: #1F2BE0;
   --color-vermilion: #FF4A1C;
@@ -120,7 +121,7 @@
     left: var(--spacing);
     z-index: 9999;
     padding: var(--spacing) calc(var(--spacing) * 2);
-    background-color: var(--color-ink);
+    background-color: var(--color-prussian);
     color: var(--color-bone);
     font-family: var(--font-mono);
     font-size: 11px;

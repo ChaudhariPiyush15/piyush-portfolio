@@ -119,13 +119,13 @@
   transform: translateX(-50%);
 }
 
-/* Surface-aware palettes: Ink circles + Bone text on light grounds; Bone circles + Ink text on dark/blue grounds */
+/* Surface-aware palettes: Prussian circles + Bone text on light grounds; Bone circles + Ink text on dark/blue grounds */
 .circle-menu[data-tone='light'] .circle-menu-trigger,
 .circle-menu[data-tone='light'] .circle-menu-link,
 .circle-menu[data-tone='light'] .circle-menu-label {
-  background-color: var(--color-ink);
+  background-color: var(--color-prussian);
   color: var(--color-bone);
-  border-color: var(--color-ink);
+  border-color: var(--color-prussian);
 }
 
 .circle-menu[data-tone='dark'] .circle-menu-trigger,
