@@ -30,7 +30,7 @@ Unwritten copy is marked with `[COPY: ...]` placeholders.
 
 ## Design Rules
 
-Flat colour only across ten strict tokens (`Bone`, `Bone Deep`, `Rule`, `Pencil`, `Graphite`, `Ink`, `Ink Soft`, `Ash`, `Ultramarine`, `Vermilion` as marks only) with zero gradients, drop shadows, or rounded boxes, and an 8 px Fibonacci spacing scale (`8, 16, 24, 40, 64, 104, 168, 272`). Type pairs Anybody at weights `100` and `900`, Newsreader `300`/`400`/italic, and `11 px` IBM Plex Mono uppercase labels, obeying `prefers-reduced-motion` and WCAG AA contrast throughout.
+Flat colour only across eleven tokens (`Bone`, `Bone Deep`, `Rule`, `Pencil`, `Graphite`, `Ink`, `Ink Soft`, `Prussian`, `Ash`, `Ultramarine`, `Vermilion` as marks/large text on Prussian) with zero gradients, drop shadows, or rounded boxes, and an 8 px Fibonacci spacing scale (`8, 16, 24, 40, 64, 104, 168, 272`). Type pairs Anybody at weights `100` and `900`, Newsreader `300`/`400`/italic, and `11 px` IBM Plex Mono uppercase labels, obeying `prefers-reduced-motion` and WCAG AA contrast throughout.
 
 ## Credits
 

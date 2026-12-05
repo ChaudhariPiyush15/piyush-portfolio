@@ -85,3 +85,8 @@ A9. The footer is the user's chosen Ridgeline Dither component (`src/components/
 
 A10. A skill may use `proofPending: true` with `usedIn: []` while its projects are unconfirmed.
 A11. The five real skills are `React.js`, `JavaScript`, `TypeScript`, `Tailwind CSS` and `C++`.
+
+## AMENDMENTS 5
+
+A12. The dark ground is now Prussian `#0C1A33` (token `--color-prussian`), replacing Ink as a background; Ink stays for text and marks.
+A13. Ultramarine text on Prussian is forbidden; Vermilion text on Prussian is allowed for large text only.
