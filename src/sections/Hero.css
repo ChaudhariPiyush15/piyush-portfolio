@@ -8,7 +8,7 @@
 .hero-apparatus {
   position: absolute;
   left: clamp(24px, 5.5vmin, 56px);
-  right: clamp(96px, 12vw, 144px);
+  right: clamp(124px, 14vw, 160px);
   bottom: clamp(44px, 6.5vmin, 64px);
   z-index: 10;
   pointer-events: none;

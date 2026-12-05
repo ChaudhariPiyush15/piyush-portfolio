@@ -1,0 +1,155 @@
+.circle-menu {
+  position: fixed;
+  right: max(calc(3.5vmin + 48px), calc(48px + env(safe-area-inset-right)));
+  bottom: max(calc(3.5vmin + 48px), calc(48px + env(safe-area-inset-bottom)));
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.circle-menu-trigger {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.circle-menu-trigger-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 18px;
+  height: 18px;
+}
+
+.circle-menu-line {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.circle-menu-trigger[aria-expanded='true'] .circle-menu-line-top {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.circle-menu-trigger[aria-expanded='true'] .circle-menu-line-bottom {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.circle-menu-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.circle-menu-item {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.circle-menu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  text-decoration: none;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.circle-menu[data-open='false'] .circle-menu-link {
+  pointer-events: none;
+}
+
+.circle-menu-numeral {
+  font-family: var(--font-display);
+  font-weight: 100;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.circle-menu-label {
+  position: absolute;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.circle-menu-link[data-label-pos='left'] .circle-menu-label {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.circle-menu-link[data-label-pos='top'] .circle-menu-label {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Surface-aware palettes: Ink circles + Bone text on light grounds; Bone circles + Ink text on dark/blue grounds */
+.circle-menu[data-tone='light'] .circle-menu-trigger,
+.circle-menu[data-tone='light'] .circle-menu-link,
+.circle-menu[data-tone='light'] .circle-menu-label {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  border-color: var(--color-ink);
+}
+
+.circle-menu[data-tone='dark'] .circle-menu-trigger,
+.circle-menu[data-tone='dark'] .circle-menu-link,
+.circle-menu[data-tone='dark'] .circle-menu-label {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  border-color: var(--color-bone);
+}
+
+.circle-menu[data-tone='light'] .circle-menu-trigger:focus-visible,
+.circle-menu[data-tone='light'] .circle-menu-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.circle-menu[data-tone='dark'] .circle-menu-trigger:focus-visible,
+.circle-menu[data-tone='dark'] .circle-menu-link:focus-visible {
+  outline: 2px solid var(--color-bone);
+  outline-offset: 2px;
+}
+
+.circle-menu[data-tone='light'] .circle-menu-link[aria-current='location'] .circle-menu-label,
+.circle-menu[data-tone='dark'] .circle-menu-link[aria-current='location'] .circle-menu-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,3 +1,4 @@
+import { CircleMenu } from '@/components/layout/CircleMenu'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { Hero } from '@/sections/Hero'
 
@@ -47,6 +48,8 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+
+      <CircleMenu />
 
       <main id="main" tabIndex={-1}>
         <Hero />
