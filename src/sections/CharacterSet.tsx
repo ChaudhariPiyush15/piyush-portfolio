@@ -102,49 +102,66 @@ export function CharacterSet() {
             return (
               <li key={skill.id} className="charset-row">
                 <div className="charset-row-top">
-                  <h3 className="charset-name-heading">
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                      onClick={() => setExpandedId((prev) => (prev === skill.id ? null : skill.id))}
-                      className="charset-disclosure"
-                    >
-                      <span className="charset-name-mask">
+                  <div className="charset-name-wrap">
+                    {skill.topPick && (
+                      <span className="charset-mono charset-top-pick">Top pick</span>
+                    )}
+                    <h3 className="charset-name-heading">
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() =>
+                          setExpandedId((prev) => (prev === skill.id ? null : skill.id))
+                        }
+                        className="charset-disclosure"
+                      >
+                        <span className="charset-name-mask">
+                          <span className={`charset-name-text ${weightClass}`}>{skill.name}</span>
+                        </span>
+                        <span className="charset-disclosure-hint" aria-hidden="true">
+                          {isExpanded ? 'Hide' : 'Refs'}
+                        </span>
+                      </button>
+
+                      <span className="charset-desktop-name charset-name-mask">
                         <span className={`charset-name-text ${weightClass}`}>{skill.name}</span>
                       </span>
-                      <span className="charset-disclosure-hint" aria-hidden="true">
-                        {isExpanded ? 'Hide' : 'Refs'}
-                      </span>
-                    </button>
+                    </h3>
+                  </div>
 
-                    <span className="charset-desktop-name charset-name-mask">
-                      <span className={`charset-name-text ${weightClass}`}>{skill.name}</span>
-                    </span>
-                  </h3>
-
-                  <span className="charset-leader" aria-hidden="true" />
+                  {!skill.proofPending && <span className="charset-leader" aria-hidden="true" />}
                 </div>
 
                 <div
                   id={panelId}
                   inert={!isDesktop && !isExpanded}
                   data-collapsed={!isDesktop && !isExpanded}
-                  className="charset-refs charset-mono"
+                  className="charset-panel"
                 >
-                  <span>Used in:</span>
-                  {skill.usedIn.map((plateId, refIndex) => (
-                    <Fragment key={plateId}>
-                      {refIndex > 0 && <span aria-hidden="true">,</span>}
-                      <a
-                        href={`#${plateId}`}
-                        onClick={(event) => handlePlateClick(event, plateId)}
-                        className="charset-ref-link"
-                      >
-                        {PLATE_LABELS[plateId]}
-                      </a>
-                    </Fragment>
-                  ))}
+                  <p className="charset-note">{skill.note}</p>
+
+                  <div className="charset-refs charset-mono">
+                    {skill.proofPending ? (
+                      <span>Projects: to confirm</span>
+                    ) : (
+                      <>
+                        <span>Used in:</span>
+                        {skill.usedIn.map((plateId, refIndex) => (
+                          <Fragment key={plateId}>
+                            {refIndex > 0 && <span aria-hidden="true">,</span>}
+                            <a
+                              href={`#${plateId}`}
+                              onClick={(event) => handlePlateClick(event, plateId)}
+                              className="charset-ref-link"
+                            >
+                              {PLATE_LABELS[plateId]}
+                            </a>
+                          </Fragment>
+                        ))}
+                      </>
+                    )}
+                  </div>
                 </div>
               </li>
             )
