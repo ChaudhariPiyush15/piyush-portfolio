@@ -212,12 +212,8 @@
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
-}
-
-.plate-title-trigger:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 
 .plate-screenshot {
