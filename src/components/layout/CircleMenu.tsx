@@ -16,7 +16,8 @@ const MENU_ITEMS: readonly MenuSectionItem[] = [
   { id: 'about', numeral: '01', label: 'About', labelPos: 'left' },
   { id: 'plates', numeral: '02', label: 'Plates', labelPos: 'left' },
   { id: 'character-set', numeral: '03', label: 'Character Set', labelPos: 'left' },
-  { id: 'contact', numeral: '04', label: 'Contact', labelPos: 'top' },
+  { id: 'editions', numeral: '04', label: 'Editions', labelPos: 'left' },
+  { id: 'contact', numeral: '05', label: 'Contact', labelPos: 'top' },
 ]
 
 const OBSERVED_IDS = ['hero', ...MENU_ITEMS.map((item) => item.id)] as const
