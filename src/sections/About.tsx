@@ -85,7 +85,6 @@ export function About() {
       <div className="about-grid">
         <div className="about-gutter">
           <span className="about-mono">§ 02 About</span>
-          <span className="about-mono">Fig. 01</span>
         </div>
 
         <div className="about-heading-slot">
@@ -117,10 +116,6 @@ export function About() {
             </div>
           ))}
         </dl>
-
-        <div className="about-p-plate" aria-hidden="true">
-          <span className="about-p-glyph">P</span>
-        </div>
       </div>
     </section>
   )
