@@ -5,9 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding-top: 64px;
-  padding-bottom: 64px;
-  padding-inline: 20px;
-  background-color: var(--color-ultramarine);
+  padding-bottom: 24px;
   color: var(--color-bone);
 }
 
@@ -24,16 +22,6 @@
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-bone);
-}
-
-.contact-heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 100;
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
   color: var(--color-bone);
 }
 
@@ -155,18 +143,11 @@
 @media (min-width: 768px) {
   .contact-section {
     padding-top: 104px;
-    padding-bottom: 64px;
-    padding-inline: 32px;
+    padding-bottom: 24px;
   }
 
   .contact-actions,
   .contact-social {
     padding-right: 128px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .contact-section {
-    padding-inline: 40px;
   }
 }

@@ -9,7 +9,7 @@ const MAX_SWELL_CHARS = 40
 const SWELL_RADIUS = 130
 
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const probeRef = useRef<HTMLSpanElement>(null)
   const visualRef = useRef<HTMLSpanElement>(null)
@@ -254,16 +254,10 @@ export function Contact() {
       : CONTACT.emailLines[1]
 
   return (
-    <section
-      ref={sectionRef}
-      id="contact"
-      data-surface="ultramarine"
-      aria-labelledby="contact-heading"
-      className="contact-section"
-    >
+    <div ref={sectionRef} className="contact-section">
       <header className="contact-header">
-        <span className="contact-mono">§ 06 Contact</span>
-        <h2 id="contact-heading" className="contact-heading">
+        <span className="contact-mono">§ 05 Contact</span>
+        <h2 id="contact-heading" className="sr-only">
           Contact
         </h2>
       </header>
@@ -348,6 +342,6 @@ export function Contact() {
           </a>
         ))}
       </div>
-    </section>
+    </div>
   )
 }

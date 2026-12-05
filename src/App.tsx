@@ -1,30 +1,10 @@
 import { CircleMenu } from '@/components/layout/CircleMenu'
-import MeadowRiseFooter from '@/components/layout/MeadowRiseFooter'
+import { Footer } from '@/components/layout/Footer'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
-import { CONTACT } from '@/data/contact'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
-import { Contact } from '@/sections/Contact'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
-
-const FOOTER_COLUMNS = [
-  {
-    title: 'Index',
-    links: [
-      { label: 'About', href: '#about' },
-      { label: 'Plates', href: '#plates' },
-      { label: 'Character Set', href: '#character-set' },
-      { label: 'Contact', href: '#contact' },
-    ],
-  },
-  {
-    title: 'Edition',
-    links: [
-      { label: 'Specimen No. 01', href: '#hero' },
-    ],
-  },
-] as const
 
 function App() {
   return (
@@ -40,25 +20,9 @@ function App() {
         <About />
         <Plates />
         <CharacterSet />
-        <Contact />
       </main>
 
-      <MeadowRiseFooter
-        name="Piyush Chaudhari"
-        brandHref="#hero"
-        heading={'[COPY: closing *specimen*\nheading.]'}
-        subheading="[COPY: short editorial closing note.]"
-        cta={{ label: CONTACT.email, href: `mailto:${CONTACT.email}` }}
-        tagline="[COPY: short editorial bio line.]"
-        columns={FOOTER_COLUMNS}
-        socialTitle="Elsewhere"
-        socials={[
-          { icon: 'github', href: CONTACT.links[0].href, label: CONTACT.links[0].label },
-          { icon: 'linkedin', href: CONTACT.links[1].href, label: CONTACT.links[1].label },
-        ]}
-        copyright={CONTACT.colophon}
-        legal={[]}
-      />
+      <Footer />
     </SmoothScroll>
   )
 }
