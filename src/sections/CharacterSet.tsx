@@ -1,4 +1,4 @@
-import { Fragment, useId, useRef, useState, type MouseEvent } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { PLATES, type PlateId } from '@/data/projects'
 import { SKILLS } from '@/data/skills'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
@@ -16,7 +16,21 @@ const PLATE_LABELS: Record<PlateId, string> = {
 export function CharacterSet() {
   const sectionRef = useRef<HTMLElement>(null)
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true,
+  )
   const listIdPrefix = useId()
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = (event: MediaQueryListEvent) => {
+      setIsDesktop(event.matches)
+    }
+    mq.addEventListener('change', onChange)
+    return () => {
+      mq.removeEventListener('change', onChange)
+    }
+  }, [])
 
   useGSAP(
     () => {
@@ -112,7 +126,12 @@ export function CharacterSet() {
                   <span className="charset-leader" aria-hidden="true" />
                 </div>
 
-                <div id={panelId} hidden={!isExpanded} className="charset-refs charset-mono">
+                <div
+                  id={panelId}
+                  inert={!isDesktop && !isExpanded}
+                  data-collapsed={!isDesktop && !isExpanded}
+                  className="charset-refs charset-mono"
+                >
                   <span>Used in:</span>
                   {skill.usedIn.map((plateId, refIndex) => (
                     <Fragment key={plateId}>

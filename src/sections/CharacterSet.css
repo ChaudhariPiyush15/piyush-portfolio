@@ -131,7 +131,7 @@
   gap: 8px;
 }
 
-.charset-refs[hidden] {
+.charset-refs[data-collapsed='true'] {
   display: none;
 }
 
@@ -196,7 +196,7 @@
   }
 
   .charset-refs,
-  .charset-refs[hidden] {
+  .charset-refs[data-collapsed='true'] {
     display: flex;
     flex-shrink: 0;
   }
