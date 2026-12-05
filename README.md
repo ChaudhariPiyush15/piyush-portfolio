@@ -24,7 +24,6 @@ npm.cmd run lint
 All portfolio copy and entries live in typed modules under `src/data/`:
 - `src/data/projects.ts` — Plates `01`–`05`
 - `src/data/skills.ts` — Character Set rows (each entry requires at least one valid `PlateId`)
-- `src/data/editions.ts` — Education and edition entries
 - `src/data/contact.ts` — Email, social links, and colophon
 
 Unwritten copy is marked with `[COPY: ...]` placeholders.

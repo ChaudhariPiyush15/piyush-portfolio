@@ -5,7 +5,6 @@ import { CONTACT } from '@/data/contact'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
 import { Contact } from '@/sections/Contact'
-import { Editions } from '@/sections/Editions'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
 
@@ -16,7 +15,6 @@ const FOOTER_COLUMNS = [
       { label: 'About', href: '#about' },
       { label: 'Plates', href: '#plates' },
       { label: 'Character Set', href: '#character-set' },
-      { label: 'Editions', href: '#editions' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -24,7 +22,6 @@ const FOOTER_COLUMNS = [
     title: 'Edition',
     links: [
       { label: 'Specimen No. 01', href: '#hero' },
-      { label: 'Edition 2026', href: '#editions' },
     ],
   },
 ] as const
@@ -43,7 +40,6 @@ function App() {
         <About />
         <Plates />
         <CharacterSet />
-        <Editions />
         <Contact />
       </main>
 
