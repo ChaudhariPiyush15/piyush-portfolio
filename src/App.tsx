@@ -2,30 +2,9 @@ import { CircleMenu } from '@/components/layout/CircleMenu'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
+import { Editions } from '@/sections/Editions'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
-
-interface StubSection {
-  readonly id: string
-  readonly name: string
-  readonly surface: 'bone' | 'ultramarine'
-  readonly className: string
-}
-
-const STUB_SECTIONS: readonly StubSection[] = [
-  {
-    id: 'editions',
-    name: 'Editions',
-    surface: 'bone',
-    className: 'bg-bone text-graphite p-3 md:p-5',
-  },
-  {
-    id: 'contact',
-    name: 'Contact',
-    surface: 'ultramarine',
-    className: 'bg-ultramarine text-bone p-3 md:p-5',
-  },
-]
 
 function App() {
   return (
@@ -41,19 +20,17 @@ function App() {
         <About />
         <Plates />
         <CharacterSet />
+        <Editions />
 
-        {STUB_SECTIONS.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            data-surface={section.surface}
-            className={`min-h-[100svh] ${section.className}`}
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
-              [SECTION: {section.name}, built in a later step]
-            </p>
-          </section>
-        ))}
+        <section
+          id="contact"
+          data-surface="ultramarine"
+          className="min-h-[100svh] bg-ultramarine text-bone p-3 md:p-5"
+        >
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
+            [SECTION: Contact, built in a later step]
+          </p>
+        </section>
       </main>
     </SmoothScroll>
   )
