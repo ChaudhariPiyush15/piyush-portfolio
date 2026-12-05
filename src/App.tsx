@@ -1,7 +1,9 @@
 import { CircleMenu } from '@/components/layout/CircleMenu'
+import { Footer } from '@/components/layout/Footer'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
+import { Contact } from '@/sections/Contact'
 import { Editions } from '@/sections/Editions'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
@@ -21,17 +23,10 @@ function App() {
         <Plates />
         <CharacterSet />
         <Editions />
-
-        <section
-          id="contact"
-          data-surface="ultramarine"
-          className="min-h-[100svh] bg-ultramarine text-bone p-3 md:p-5"
-        >
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
-            [SECTION: Contact, built in a later step]
-          </p>
-        </section>
+        <Contact />
       </main>
+
+      <Footer />
     </SmoothScroll>
   )
 }
