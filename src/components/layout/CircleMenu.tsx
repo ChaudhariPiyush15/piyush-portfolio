@@ -49,33 +49,46 @@ export function CircleMenu() {
   const [activeId, setActiveId] = useState<string>('hero')
   const [tone, setTone] = useState<SurfaceTone>('dark')
 
-  // Track which section sits underneath the trigger so circle colours flip cleanly.
+  // Track which section or stacked plate sits underneath the trigger so circle colours flip cleanly.
   useEffect(() => {
+    let rafPending = 0
+
     const updateTone = () => {
       const trigger = triggerRef.current
+      const nav = navRef.current
       if (!trigger) return
-      const rect = trigger.getBoundingClientRect()
-      const probeY = rect.top + rect.height / 2
-      const probeX = rect.left + rect.width / 2
-      const sections = document.querySelectorAll<HTMLElement>('section[data-surface]')
 
-      for (const section of sections) {
-        const box = section.getBoundingClientRect()
-        if (probeY >= box.top && probeY <= box.bottom && probeX >= box.left && probeX <= box.right) {
-          setTone(toneForSurface(section.dataset.surface))
+      const rect = trigger.getBoundingClientRect()
+      const probeX = rect.left + rect.width / 2
+      const probeY = rect.top + rect.height / 2
+      const stack = document.elementsFromPoint(probeX, probeY)
+
+      for (const el of stack) {
+        if (nav?.contains(el)) continue
+        const surfaceHost = el instanceof Element ? el.closest<HTMLElement>('[data-surface]') : null
+        if (surfaceHost) {
+          setTone(toneForSurface(surfaceHost.dataset.surface))
           return
         }
       }
     }
 
-    const rafId = window.requestAnimationFrame(updateTone)
-    window.addEventListener('scroll', updateTone, { passive: true })
-    window.addEventListener('resize', updateTone, { passive: true })
+    const scheduleToneUpdate = () => {
+      if (rafPending) return
+      rafPending = window.requestAnimationFrame(() => {
+        rafPending = 0
+        updateTone()
+      })
+    }
+
+    scheduleToneUpdate()
+    window.addEventListener('scroll', scheduleToneUpdate, { passive: true })
+    window.addEventListener('resize', scheduleToneUpdate, { passive: true })
 
     return () => {
-      window.cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', updateTone)
-      window.removeEventListener('resize', updateTone)
+      if (rafPending) window.cancelAnimationFrame(rafPending)
+      window.removeEventListener('scroll', scheduleToneUpdate)
+      window.removeEventListener('resize', scheduleToneUpdate)
     }
   }, [])
 
