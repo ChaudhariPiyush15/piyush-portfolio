@@ -80,3 +80,8 @@ A6. Documented exception: the Shoal hero canvas may use a hand-coated cyanotype 
 A7. Editions and the Contact section are removed; contact links live in the footer.
 A8. The navigation menu has four items (`01` About, `02` Plates, `03` Character Set, `04` Contact).
 A9. The footer is the user's chosen Ridgeline Dither component (`src/components/layout/ridgeline-dither-footer.tsx`) and is exempt from the flat-colour rule.
+
+## AMENDMENTS 4
+
+A10. A skill may use `proofPending: true` with `usedIn: []` while its projects are unconfirmed.
+A11. The five real skills are `React.js`, `JavaScript`, `TypeScript`, `Tailwind CSS` and `C++`.
