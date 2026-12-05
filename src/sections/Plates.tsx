@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { PLATES, type Plate } from '@/data/projects'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import '@/sections/Plates.css'
@@ -182,15 +182,16 @@ export function Plates() {
 
       <div className="plates-stack">
         {PLATES.map((plate, index) => (
-          <article
-            key={plate.id}
-            ref={(el) => {
-              plateRefs.current[index] = el
-            }}
-            data-surface={plate.surface}
-            style={{ zIndex: index + 1 }}
-            className="plate-sheet"
-          >
+          <Fragment key={plate.id}>
+            <div id={plate.id} tabIndex={-1} className="plate-anchor" aria-hidden="true" />
+            <article
+              ref={(el) => {
+                plateRefs.current[index] = el
+              }}
+              data-surface={plate.surface}
+              style={{ zIndex: index + 1 }}
+              className="plate-sheet"
+            >
             {index < PLATES.length - 1 && (
               <div
                 ref={(el) => {
@@ -221,6 +222,7 @@ export function Plates() {
               </footer>
             </div>
           </article>
+          </Fragment>
         ))}
       </div>
     </section>

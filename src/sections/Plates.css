@@ -9,6 +9,14 @@
   position: relative;
 }
 
+.plate-anchor {
+  display: block;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
 .plate-sheet {
   position: sticky;
   top: 0;

@@ -1,23 +1,18 @@
 import { CircleMenu } from '@/components/layout/CircleMenu'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { About } from '@/sections/About'
+import { CharacterSet } from '@/sections/CharacterSet'
 import { Hero } from '@/sections/Hero'
 import { Plates } from '@/sections/Plates'
 
 interface StubSection {
   readonly id: string
   readonly name: string
-  readonly surface: 'ink' | 'bone' | 'ultramarine'
+  readonly surface: 'bone' | 'ultramarine'
   readonly className: string
 }
 
 const STUB_SECTIONS: readonly StubSection[] = [
-  {
-    id: 'character-set',
-    name: 'Character Set',
-    surface: 'ink',
-    className: 'bg-ink text-ash p-3 md:p-5',
-  },
   {
     id: 'editions',
     name: 'Editions',
@@ -45,6 +40,7 @@ function App() {
         <Hero />
         <About />
         <Plates />
+        <CharacterSet />
 
         {STUB_SECTIONS.map((section) => (
           <section
