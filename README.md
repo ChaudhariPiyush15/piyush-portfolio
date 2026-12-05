@@ -24,8 +24,7 @@ npm.cmd run lint
 All portfolio copy and entries live in typed modules under `src/data/`:
 - `src/data/projects.ts` — Plates `01`–`05`
 - `src/data/skills.ts` — Character Set rows (each entry requires at least one valid `PlateId`)
-- `src/data/editions.ts` — Education and edition entries
-- `src/data/contact.ts` — Email, social links, and colophon
+- `src/data/contact.ts` — Email, GitHub, and LinkedIn links rendered in the footer (alongside `colophon`)
 
 Unwritten copy is marked with `[COPY: ...]` placeholders.
 
@@ -38,5 +37,6 @@ Flat colour only across ten strict tokens (`Bone`, `Bone Deep`, `Rule`, `Pencil`
 - Hero canvas adapted from **Shoal** by `reacthive` (21st.dev)
 - Navigation adapted from **Circle Menu** by `samitkapoor` (21st.dev)
 - Particle heading adapted from **Particle Text** by `000h` / `Cojeev` (MIT licence)
+- Footer adapted from **Ridgeline Dither Footer** (21st.dev)
 
-Please confirm the licences of the first two components (**Shoal** and **Circle Menu**) before publishing this repository publicly.
+Please confirm the licences of the 21st.dev components (**Shoal**, **Circle Menu**, and **Ridgeline Dither Footer**) before publishing this repository publicly.

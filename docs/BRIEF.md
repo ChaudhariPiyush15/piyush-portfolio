@@ -74,3 +74,9 @@ A4. Everything else in the brief stands. Do not start Step 1 until I say "go".
 
 A5. Contrast, from the measured table: never use Ink text on Ultramarine (2.23:1); on Ultramarine use Bone text only. Never use Ultramarine or Vermilion as text on Ink. Never use Vermilion as text on Bone or Ultramarine. Vermilion is a mark only.
 A6. Documented exception: the Shoal hero canvas may use a hand-coated cyanotype texture (mottled patches, brush-bristle edges, fine grain). Confined to that canvas, subtle, nowhere else. All other surfaces stay flat. The fish are Bone, not white.
+
+## AMENDMENTS 3
+
+A7. Editions and the Contact section are removed; contact links live in the footer.
+A8. The navigation menu has four items (`01` About, `02` Plates, `03` Character Set, `04` Contact).
+A9. The footer is the user's chosen Ridgeline Dither component (`src/components/layout/ridgeline-dither-footer.tsx`) and is exempt from the flat-colour rule.
