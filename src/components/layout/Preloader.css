@@ -1,0 +1,70 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background-color: var(--color-prussian);
+  color: var(--color-bone);
+}
+
+.preloader-hud {
+  position: absolute;
+  inset-inline: 20px;
+  bottom: 24px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.preloader-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.preloader-skip:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.preloader-skip:focus-visible {
+  outline: 2px solid var(--color-bone);
+  outline-offset: 2px;
+}
+
+.preloader-edition {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+}
+
+@media (min-width: 768px) {
+  .preloader-hud {
+    inset-inline: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .preloader-hud {
+    inset-inline: 40px;
+    bottom: 40px;
+  }
+}

@@ -1,7 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { CircleMenu } from '@/components/layout/CircleMenu'
+import { Preloader } from '@/components/layout/Preloader'
 import RidgelineDitherFooter from '@/components/layout/ridgeline-dither-footer'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { CONTACT } from '@/data/contact'
+import { hasSeenPreloader } from '@/lib/ready'
 import { About } from '@/sections/About'
 import { CharacterSet } from '@/sections/CharacterSet'
 import { Hero } from '@/sections/Hero'
@@ -37,39 +40,53 @@ const FOOTER_PALETTE = {
 }
 
 function App() {
+  const [showPreloader, setShowPreloader] = useState(() => !hasSeenPreloader())
+  const wasPreloadingRef = useRef(showPreloader)
+
+  useEffect(() => {
+    if (wasPreloadingRef.current && !showPreloader) {
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    wasPreloadingRef.current = showPreloader
+  }, [showPreloader])
+
   return (
     <SmoothScroll>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      {showPreloader && <Preloader onDone={() => setShowPreloader(false)} />}
 
-      <CircleMenu />
+      <div inert={showPreloader}>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
 
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Plates />
-        <CharacterSet />
-      </main>
+        <CircleMenu />
 
-      <div id="contact" className="w-full" data-surface="bone">
-        <RidgelineDitherFooter
-          preset="glacier"
-          palette={FOOTER_PALETTE}
-          seed={23}
-          ridges={7}
-          altimeter={false}
-          maxWidth="100%"
-          height="100svh"
-          className="footer-bleed"
-          name="Piyush Chaudhari"
-          brandHref="#hero"
-          tagline=""
-          columns={FOOTER_COLUMNS}
-          socials={FOOTER_SOCIALS}
-          credit={null}
-          copyright="© 2026 Piyush Chaudhari"
-        />
+        <main id="main" tabIndex={-1}>
+          <Hero />
+          <About />
+          <Plates />
+          <CharacterSet />
+        </main>
+
+        <div id="contact" className="w-full" data-surface="bone">
+          <RidgelineDitherFooter
+            preset="glacier"
+            palette={FOOTER_PALETTE}
+            seed={23}
+            ridges={7}
+            altimeter={false}
+            maxWidth="100%"
+            height="100svh"
+            className="footer-bleed"
+            name="Piyush Chaudhari"
+            brandHref="#hero"
+            tagline=""
+            columns={FOOTER_COLUMNS}
+            socials={FOOTER_SOCIALS}
+            credit={null}
+            copyright="© 2026 Piyush Chaudhari"
+          />
+        </div>
       </div>
     </SmoothScroll>
   )

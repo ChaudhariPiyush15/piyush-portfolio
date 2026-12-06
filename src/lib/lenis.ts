@@ -2,13 +2,27 @@ import type Lenis from 'lenis'
 import type { ScrollToOptions } from 'lenis'
 
 let lenisInstance: Lenis | null = null
+let lenisPaused = false
 
 export function setLenis(instance: Lenis | null): void {
   lenisInstance = instance
+  if (instance && lenisPaused) {
+    instance.stop()
+  }
 }
 
 export function getLenis(): Lenis | null {
   return lenisInstance
+}
+
+export function pauseLenis(): void {
+  lenisPaused = true
+  lenisInstance?.stop()
+}
+
+export function resumeLenis(): void {
+  lenisPaused = false
+  lenisInstance?.start()
 }
 
 export function scrollTo(

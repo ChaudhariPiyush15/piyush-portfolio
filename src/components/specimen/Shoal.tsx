@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { markHeroReady } from '@/lib/ready'
 
 /**
  * Shoal: a headline swum by a shoal of sardines, printed as a cyanotype.
@@ -420,6 +421,7 @@ export const Shoal = forwardRef<ShoalHandle, ShoalProps>(function Shoal(
         draw()
       }
       ready = true
+      markHeroReady()
     }
 
     const next = () => {

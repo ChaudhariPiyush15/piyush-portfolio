@@ -1,0 +1,161 @@
+/*
+  Rocket scene: original CSS, flat colour only (no gradients, glows or shadows).
+  Colours come from the project tokens, with fallbacks.
+  Illustration geometry uses vmin so the scene scales with the screen; this is
+  artwork, not layout, so it is exempt from the spacing scale.
+*/
+
+.loader-container {
+  --rl-bone: var(--color-bone, #efebe1);
+  --rl-vermilion: var(--color-vermilion, #ff4a1c);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--color-prussian, #0c1a33);
+}
+
+/* Clouds: flat blobs drifting left at different speeds and heights. */
+.cloud {
+  position: absolute;
+  left: 105vw;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--rl-bone) 12%, transparent);
+  animation: rl-drift linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background-color: inherit;
+}
+.cloud::before {
+  width: 58%;
+  height: 78%;
+  left: 12%;
+  top: -42%;
+}
+.cloud::after {
+  width: 42%;
+  height: 60%;
+  right: 10%;
+  top: -30%;
+}
+.cloud1 { --rest: 76%; top: 12%; width: 16vmin; height: 8vmin; animation-duration: 15s; animation-delay: -4s; }
+.cloud2 { --rest: 12%; top: 66%; width: 22vmin; height: 10vmin; animation-duration: 19s; animation-delay: -11s; }
+.cloud3 { --rest: 84%; top: 72%; width: 26vmin; height: 12vmin; animation-duration: 13s; animation-delay: -2s; }
+.cloud4 { --rest: 20%; top: 22%; width: 12vmin; height: 6vmin; animation-duration: 22s; animation-delay: -15s; }
+.cloud5 { --rest: 56%; top: 84%; width: 18vmin; height: 7vmin; animation-duration: 17s; animation-delay: -8s; }
+
+@keyframes rl-drift {
+  to { transform: translateX(-140vw); }
+}
+
+/* The rocket: centred, gently bobbing. */
+.loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24vmin;
+  height: 7vmin;
+  margin: -3.5vmin 0 0 -12vmin;
+  animation: rl-bob 1.6s ease-in-out infinite;
+}
+@keyframes rl-bob {
+  50% { translate: 0 -1.2vmin; }
+}
+
+/* Speed trails behind the rocket. */
+.loader > span {
+  position: absolute;
+  right: 72%;
+  top: 0;
+  width: 22vmin;
+  height: 100%;
+}
+.loader > span > span {
+  position: absolute;
+  right: 0;
+  height: max(1px, 0.3vmin);
+  background-color: color-mix(in srgb, var(--rl-bone) 40%, transparent);
+  transform-origin: right center;
+  animation: rl-trail 0.9s linear infinite;
+}
+.loader > span > span:nth-child(1) { top: 26%; width: 100%; }
+.loader > span > span:nth-child(2) { top: 44%; width: 68%; animation-delay: -0.3s; }
+.loader > span > span:nth-child(3) { top: 62%; width: 90%; animation-delay: -0.6s; }
+.loader > span > span:nth-child(4) { top: 80%; width: 52%; animation-delay: -0.15s; }
+@keyframes rl-trail {
+  0% { transform: scaleX(0); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scaleX(1) translateX(-45%); opacity: 0; }
+}
+
+/* Body: a flat dart pointing right, with Vermilion marks. */
+.base {
+  position: absolute;
+  inset: 0;
+}
+.base > span {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  width: 100%;
+  height: 56%;
+  background-color: var(--rl-bone);
+  clip-path: polygon(0 55%, 70% 6%, 100% 50%, 70% 94%);
+}
+.base::after {
+  content: '';
+  position: absolute;
+  left: 38%;
+  top: 12%;
+  width: 24%;
+  height: 8%;
+  background-color: var(--rl-vermilion);
+}
+.face {
+  position: absolute;
+  right: 0;
+  top: 38%;
+  width: 9%;
+  height: 24%;
+  background-color: var(--rl-vermilion);
+}
+
+/* Long streaks crossing the whole sky, fast. */
+.longfazers span {
+  position: absolute;
+  left: 105vw;
+  width: 34vmin;
+  height: max(1px, 0.25vmin);
+  background-color: color-mix(in srgb, var(--rl-bone) 35%, transparent);
+  animation: rl-fazer linear infinite;
+}
+.longfazers span:nth-child(1) { top: 28%; animation-duration: 1.4s; }
+.longfazers span:nth-child(2) { top: 44%; animation-duration: 1.1s; animation-delay: -0.5s; }
+.longfazers span:nth-child(3) { top: 61%; animation-duration: 1.7s; animation-delay: -0.9s; }
+.longfazers span:nth-child(4) { top: 76%; animation-duration: 1.25s; animation-delay: -0.2s; }
+@keyframes rl-fazer {
+  to { transform: translateX(-160vw); }
+}
+
+/* Reduced motion: a still picture. */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .loader,
+  .loader > span > span,
+  .longfazers span {
+    animation: none;
+  }
+  .cloud {
+    left: var(--rest);
+  }
+  .longfazers {
+    display: none;
+  }
+  .loader > span > span {
+    transform: none;
+    opacity: 0.7;
+  }
+}
