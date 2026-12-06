@@ -94,3 +94,7 @@ A13. Ultramarine text on Prussian is forbidden; Vermilion text on Prussian is al
 ## AMENDMENTS 6
 
 A14. A preloader (`src/components/layout/Preloader.tsx`) with original flat artwork (`src/components/layout/RocketArt.tsx`, whose markup structure follows the RocketLoader reference) is shown once per session (`1.2s`–`4s`, skippable via button or `Esc`), waiting on `document.fonts.ready` and `heroReady`.
+
+## AMENDMENTS 7
+
+A15. The footer's Contact column includes an animated copy-email button (`src/components/specimen/CopyButton.tsx`) and a resume download button (`src/components/specimen/DownloadButton.tsx`), both original components.

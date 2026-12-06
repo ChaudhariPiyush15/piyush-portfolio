@@ -26,6 +26,8 @@ All portfolio copy and entries live in typed modules under `src/data/`:
 - `src/data/skills.ts` — Character Set rows (each entry requires at least one valid `PlateId`)
 - `src/data/contact.ts` — Email, GitHub, and LinkedIn links rendered in the footer (alongside `colophon`)
 
+Resume PDF lives at `public/Piyush_Chaudhari_Resume.pdf`; replace it with a new file of the same name (or update `href`/`download` in `src/components/specimen/DownloadButton.tsx`).
+
 Unwritten copy is marked with `[COPY: ...]` placeholders.
 
 ## Design Rules
