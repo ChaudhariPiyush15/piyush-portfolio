@@ -38,5 +38,6 @@ Flat colour only across eleven tokens (`Bone`, `Bone Deep`, `Rule`, `Pencil`, `G
 - Navigation adapted from **Circle Menu** by `samitkapoor` (21st.dev)
 - Particle heading adapted from **Particle Text** by `000h` / `Cojeev` (MIT licence)
 - Footer adapted from **Ridgeline Dither Footer** (21st.dev)
+- Preloader artwork is original (`src/components/layout/RocketArt.tsx`), with markup structure following the **RocketLoader** reference (21st.dev)
 
-Please confirm the licences of the 21st.dev components (**Shoal**, **Circle Menu**, and **Ridgeline Dither Footer**) before publishing this repository publicly.
+Please confirm the licences of the 21st.dev components (**Shoal**, **Circle Menu**, **Ridgeline Dither Footer**, and any **RocketLoader** reference usage) before publishing this repository publicly.

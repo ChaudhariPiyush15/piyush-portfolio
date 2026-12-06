@@ -90,3 +90,7 @@ A11. The five real skills are `React.js`, `JavaScript`, `TypeScript`, `Tailwind 
 
 A12. The dark ground is now Prussian `#0C1A33` (token `--color-prussian`), replacing Ink as a background; Ink stays for text and marks.
 A13. Ultramarine text on Prussian is forbidden; Vermilion text on Prussian is allowed for large text only.
+
+## AMENDMENTS 6
+
+A14. A preloader (`src/components/layout/Preloader.tsx`) with original flat artwork (`src/components/layout/RocketArt.tsx`, whose markup structure follows the RocketLoader reference) is shown once per session (`1.2s`–`4s`, skippable via button or `Esc`), waiting on `document.fonts.ready` and `heroReady`.
