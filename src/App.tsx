@@ -3,6 +3,8 @@ import { CircleMenu } from '@/components/layout/CircleMenu'
 import { Preloader } from '@/components/layout/Preloader'
 import RidgelineDitherFooter from '@/components/layout/ridgeline-dither-footer'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
+import { CopyButton } from '@/components/specimen/CopyButton'
+import { DownloadButton } from '@/components/specimen/DownloadButton'
 import { CONTACT } from '@/data/contact'
 import { hasSeenPreloader } from '@/lib/ready'
 import { About } from '@/sections/About'
@@ -22,6 +24,12 @@ const FOOTER_COLUMNS = [
   {
     title: 'Contact',
     links: [{ label: CONTACT.email, href: `mailto:${CONTACT.email}` }],
+    actions: (
+      <div className="footer-contact-actions">
+        <CopyButton text={CONTACT.email} label="Copy email" copiedLabel="Copied" />
+        <DownloadButton />
+      </div>
+    ),
   },
 ]
 

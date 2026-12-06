@@ -41,6 +41,7 @@ export interface RidgelineLink {
 export interface RidgelineColumn {
   title: string
   links: RidgelineLink[]
+  actions?: React.ReactNode
 }
 
 export type RidgelineSocialIcon = "x" | "instagram" | "linkedin" | "github" | "youtube"
@@ -874,6 +875,14 @@ export default function RidgelineDitherFooter({
                   )
                 })}
               </ul>
+              {col.actions ? (
+                <div
+                  className="rdf-r"
+                  style={{ "--d": 330 + ci * 110 + col.links.length * 55 } as React.CSSProperties}
+                >
+                  {col.actions}
+                </div>
+              ) : null}
             </nav>
           ))}
         </div>

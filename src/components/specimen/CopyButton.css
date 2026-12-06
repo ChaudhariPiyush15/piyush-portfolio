@@ -1,0 +1,84 @@
+.copy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background-color: var(--btn-bg, var(--color-bone));
+  color: var(--btn-fg, var(--color-ink));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.copy-btn-mask {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+}
+
+.copy-btn-line {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.copy-btn-mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background-color: var(--color-vermilion);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--btn-fg, var(--color-ink));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--btn-fg, var(--color-ink));
+    transform: translateY(101%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .copy-btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .copy-btn:hover .copy-btn-mask {
+    color: var(--btn-bg, var(--color-bone));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn::before {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .copy-btn:hover {
+      background-color: var(--btn-fg, var(--color-ink));
+      color: var(--btn-bg, var(--color-bone));
+    }
+  }
+}

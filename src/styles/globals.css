@@ -189,6 +189,21 @@
   height: 44px;
 }
 
+.rdf-root.footer-bleed .footer-contact-actions {
+  --btn-fg: var(--color-ink);
+  --btn-bg: var(--color-bone);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.rdf-root.footer-bleed .footer-contact-actions > * {
+  width: 100%;
+  max-width: 240px;
+}
+
 .rdf-root.footer-bleed .rdf-bar {
   padding-right: 104px;
   font-family: var(--font-mono);
