@@ -102,3 +102,7 @@ A15. The footer's Contact column includes an animated copy-email button (`src/co
 ## AMENDMENTS 8
 
 A16. Project, skill, and hero caption content is taken from the owner's resume; plates use typographic covers until real screenshots exist.
+
+## AMENDMENTS 9
+
+A17. The preloader artwork is the ribbon fold loader (`src/components/specimen/RibbonFoldLoader.tsx`); the rocket artwork was removed.
