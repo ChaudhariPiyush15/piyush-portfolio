@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { RibbonFoldLoader } from '@/components/specimen/RibbonFoldLoader'
+import { GooLoader } from '@/components/specimen/GooLoader'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { pauseLenis, resumeLenis, scrollTo } from '@/lib/lenis'
 import { heroReady, markPreloaderSeen } from '@/lib/ready'
@@ -129,12 +129,7 @@ export function Preloader({ onDone }: PreloaderProps) {
 
   return (
     <div ref={rootRef} className="preloader">
-      <RibbonFoldLoader
-        size={72}
-        speed={1760}
-        accent="var(--color-vermilion, #FF4A1C)"
-        label="Loading"
-      />
+      <GooLoader size={160} />
 
       <div className="preloader-hud">
         <button type="button" onClick={startExit} className="preloader-skip">
