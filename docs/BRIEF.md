@@ -98,3 +98,7 @@ A14. A preloader (`src/components/layout/Preloader.tsx`) with original flat artw
 ## AMENDMENTS 7
 
 A15. The footer's Contact column includes an animated copy-email button (`src/components/specimen/CopyButton.tsx`) and a resume download button (`src/components/specimen/DownloadButton.tsx`), both original components.
+
+## AMENDMENTS 8
+
+A16. Project, skill, and hero caption content is taken from the owner's resume; plates use typographic covers until real screenshots exist.
