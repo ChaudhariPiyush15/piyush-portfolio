@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { RocketArt } from '@/components/layout/RocketArt'
+import { RibbonFoldLoader } from '@/components/specimen/RibbonFoldLoader'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { pauseLenis, resumeLenis, scrollTo } from '@/lib/lenis'
 import { heroReady, markPreloaderSeen } from '@/lib/ready'
@@ -129,11 +129,12 @@ export function Preloader({ onDone }: PreloaderProps) {
 
   return (
     <div ref={rootRef} className="preloader">
-      <RocketArt />
-
-      <div role="status" aria-live="polite" className="sr-only">
-        Loading
-      </div>
+      <RibbonFoldLoader
+        size={72}
+        speed={1760}
+        accent="var(--color-vermilion, #FF4A1C)"
+        label="Loading"
+      />
 
       <div className="preloader-hud">
         <button type="button" onClick={startExit} className="preloader-skip">
