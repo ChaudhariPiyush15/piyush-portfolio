@@ -106,3 +106,7 @@ A16. Project, skill, and hero caption content is taken from the owner's resume; 
 ## AMENDMENTS 9
 
 A17. The preloader artwork is the ribbon fold loader (`src/components/specimen/RibbonFoldLoader.tsx`); the rocket artwork was removed.
+
+## AMENDMENTS 10
+
+A18. The preloader loader (`src/components/specimen/GooLoader.tsx`) is exempt from the flat palette rule.
