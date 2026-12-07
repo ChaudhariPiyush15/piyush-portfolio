@@ -211,93 +211,54 @@ export function PlateSheetDialog({
 
               <dl className="plate-dialog-kv">
                 <div className="plate-dialog-kv-item">
-                  <dt className="plate-dialog-mono plate-dialog-muted">Role</dt>
-                  <dd className="plate-dialog-mono plate-dialog-kv-val">
-                    {plate.role ?? '[ROLE]'}
-                  </dd>
+                  <dt className="plate-dialog-mono plate-dialog-muted">Category</dt>
+                  <dd className="plate-dialog-mono plate-dialog-kv-val">{plate.category}</dd>
                 </div>
-                <div className="plate-dialog-kv-item">
-                  <dt className="plate-dialog-mono plate-dialog-muted">Stack</dt>
-                  <dd className="plate-dialog-mono plate-dialog-kv-val">
-                    {plate.stack?.join(' · ') ?? '[STACK]'}
-                  </dd>
-                </div>
-                <div className="plate-dialog-kv-item">
-                  <dt className="plate-dialog-mono plate-dialog-muted">Year</dt>
-                  <dd className="plate-dialog-mono plate-dialog-kv-val">{plate.year}</dd>
-                </div>
-                <div className="plate-dialog-kv-item">
-                  <dt className="plate-dialog-mono plate-dialog-muted">Status</dt>
-                  <dd className="plate-dialog-mono plate-dialog-kv-val">
-                    {plate.status ?? '[STATUS]'}
-                  </dd>
-                </div>
-                <div className="plate-dialog-kv-item">
-                  <dt className="plate-dialog-mono plate-dialog-muted">Links</dt>
-                  <dd className="plate-dialog-mono plate-dialog-kv-val">
-                    {plate.links && plate.links.length > 0
-                      ? plate.links.map((item, idx) => (
-                          <span key={item.label}>
-                            {idx > 0 && ' · '}
-                            <a
-                              href={item.href}
-                              onClick={
-                                item.href.startsWith('#')
-                                  ? (e) => {
-                                      e.preventDefault()
-                                      requestClose()
-                                    }
-                                  : undefined
-                              }
-                              target={item.href.startsWith('http') ? '_blank' : undefined}
-                              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                              className="plate-dialog-link"
-                            >
-                              {item.label}
-                            </a>
-                          </span>
-                        ))
-                      : '[NONE]'}
-                  </dd>
-                </div>
+
+                {plate.status && (
+                  <div className="plate-dialog-kv-item">
+                    <dt className="plate-dialog-mono plate-dialog-muted">Status</dt>
+                    <dd className="plate-dialog-mono plate-dialog-kv-val">{plate.status}</dd>
+                  </div>
+                )}
+
+                {plate.stack && plate.stack.length > 0 && (
+                  <div className="plate-dialog-kv-item">
+                    <dt className="plate-dialog-mono plate-dialog-muted">Stack</dt>
+                    <dd className="plate-dialog-mono plate-dialog-kv-val">
+                      {plate.stack.join(' · ')}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               <div className="plate-dialog-blocks">
-                {/* Block 01: Two-column Problem + Full-bleed Figure */}
-                <section aria-label="Problem">
-                  <p className="plate-dialog-mono plate-dialog-muted mb-3">01 / Problem</p>
-                  <div className="plate-dialog-two-col">
-                    <p className="plate-dialog-prose">{plate.problem ?? '[COPY: problem]'}</p>
-                    <p className="plate-dialog-prose">{plate.summary}</p>
-                  </div>
-                  <figure className="plate-dialog-figure">
-                    <div className="plate-dialog-figure-box">
-                      <span className="plate-dialog-mono plate-dialog-muted">[FIGURE]</span>
-                    </div>
-                    <figcaption className="plate-dialog-mono plate-dialog-muted">
-                      {plate.figures?.[0]?.caption ?? 'Fig. 1 — [COPY: figure caption]'}
-                    </figcaption>
-                  </figure>
+                <section aria-label="Details">
+                  <p className="plate-dialog-mono plate-dialog-muted mb-3">{plate.caption}</p>
+                  <ul className="plate-dialog-points">
+                    {plate.points.map((point) => (
+                      <li key={point} className="plate-dialog-prose">
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </section>
 
-                {/* Block 02: Asymmetric Pull-quote Approach */}
-                <section aria-label="Approach" className="plate-dialog-approach">
-                  <blockquote className="plate-dialog-quote">
-                    {plate.approach ?? '[COPY: approach]'}
-                  </blockquote>
-                  <div>
-                    <p className="plate-dialog-mono plate-dialog-muted mb-2">02 / Approach</p>
-                    <p className="plate-dialog-mono plate-dialog-muted">
-                      {plate.figures?.[1]?.caption ?? 'Fig. 2 — [COPY: detail note]'}
-                    </p>
-                  </div>
-                </section>
-
-                {/* Block 03: Ruled Result Statement */}
-                <section aria-label="Result" className="plate-dialog-result">
-                  <p className="plate-dialog-mono plate-dialog-muted">03 / Result</p>
-                  <p className="plate-dialog-statement">{plate.result ?? '[COPY: result]'}</p>
-                </section>
+                {plate.callouts && plate.callouts.length > 0 && (
+                  <section aria-label="References">
+                    <p className="plate-dialog-mono plate-dialog-muted mb-3">References</p>
+                    <ol className="plate-dialog-callouts">
+                      {plate.callouts.map((callout) => (
+                        <li key={callout.index} className="plate-dialog-callout">
+                          <span className="plate-dialog-mono plate-dialog-muted">
+                            {callout.index}
+                          </span>
+                          <span className="plate-dialog-prose">{callout.label}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
               </div>
             </div>
           </div>

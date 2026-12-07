@@ -1,7 +1,5 @@
 import type { PlateId } from '@/data/projects'
 
-// TODO: replace with real plate ids once confirmed
-
 interface SkillEntryBase {
   readonly id: string
   readonly name: string
@@ -28,35 +26,30 @@ export const SKILLS: readonly SkillEntry[] = [
     name: 'React.js',
     note: 'Modern, component-based web development',
     topPick: true,
-    proofPending: true,
-    usedIn: [],
+    usedIn: ['plate-03'],
   },
   {
     id: 'skill-02',
     name: 'JavaScript',
     note: 'Interactive web applications',
-    proofPending: true,
-    usedIn: [],
+    usedIn: ['plate-03', 'plate-04'],
   },
   {
     id: 'skill-03',
     name: 'TypeScript',
     note: 'Type-safe and scalable applications',
-    proofPending: true,
-    usedIn: [],
+    usedIn: ['plate-03'],
   },
   {
     id: 'skill-04',
     name: 'Tailwind CSS',
     note: 'Responsive and modern UI styling',
-    proofPending: true,
-    usedIn: [],
+    usedIn: ['plate-03'],
   },
   {
     id: 'skill-05',
     name: 'C++',
     note: 'DSA and problem-solving',
-    proofPending: true,
-    usedIn: [],
+    usedIn: ['plate-05'],
   },
 ] as const

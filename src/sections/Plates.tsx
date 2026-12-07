@@ -4,6 +4,40 @@ import { PLATES, type Plate } from '@/data/projects'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import '@/sections/Plates.css'
 
+interface PlateCoverProps {
+  readonly plate: Plate
+  readonly surfaceClass?: string
+}
+
+function PlateCover({ plate, surfaceClass = '' }: PlateCoverProps) {
+  return (
+    <div className={surfaceClass ? `plate-cover ${surfaceClass}` : 'plate-cover'}>
+      <div className="plate-cover-top">
+        <span className="plate-cover-numeral" aria-hidden="true">
+          {plate.numeral}
+        </span>
+        {plate.stack && plate.stack.length > 0 && (
+          <ul className="plate-cover-stack">
+            {plate.stack.map((item) => (
+              <li key={item} className="plate-mono plate-cover-stack-item">
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <ul className="plate-cover-points">
+        {plate.points.map((point) => (
+          <li key={point} className="plate-cover-point">
+            {point}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 interface PlateCompositionProps {
   readonly plate: Plate
   readonly onOpen: (opener: HTMLButtonElement) => void
@@ -26,10 +60,8 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
             </h3>
           </div>
           <div className="plate-headline-lower">
-            <p className="plate-body-copy text-ink">{plate.summary}</p>
-            <div className="plate-screenshot bg-bone-deep border border-rule">
-              <span className="plate-mono plate-mono-muted">[SCREENSHOT]</span>
-            </div>
+            <p className="plate-body-copy text-ink">{plate.caption}</p>
+            <PlateCover plate={plate} surfaceClass="plate-cover--bone" />
           </div>
         </div>
       )
@@ -47,11 +79,9 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
                 {plate.title}
               </button>
             </h3>
-            <p className="plate-statement-copy text-bone">{plate.summary}</p>
+            <p className="plate-statement-copy text-bone">{plate.caption}</p>
           </div>
-          <div className="plate-screenshot border border-bone">
-            <span className="plate-mono text-bone">[SCREENSHOT]</span>
-          </div>
+          <PlateCover plate={plate} surfaceClass="plate-cover--ultramarine" />
         </div>
       )
 
@@ -68,7 +98,7 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
                 {plate.title}
               </button>
             </h3>
-            <p className="plate-body-copy text-ash">{plate.summary}</p>
+            <p className="plate-body-copy text-ash">{plate.caption}</p>
           </div>
           <div
             className="plate-scroll-frame"
@@ -78,9 +108,7 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
             aria-label={`Scrollable frame for ${plate.title}`}
           >
             <div className="plate-scroll-sheet">
-              <span className="plate-mono text-ash">[SCREENSHOT — TOP]</span>
-              <span className="plate-mono text-bone">[SCREENSHOT — MIDDLE]</span>
-              <span className="plate-mono text-ash">[SCREENSHOT — BOTTOM]</span>
+              <PlateCover plate={plate} surfaceClass="plate-cover--ink" />
             </div>
           </div>
         </div>
@@ -89,9 +117,7 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
     case 'diagram':
       return (
         <div className="plate-comp-diagram">
-          <div className="plate-screenshot bg-bone border border-rule">
-            <span className="plate-mono text-graphite">[SCREENSHOT — ANNOTATED FIGURE]</span>
-          </div>
+          <PlateCover plate={plate} surfaceClass="plate-cover--bone-deep" />
           <div>
             <h3 className="plate-title-display plate-diagram-title text-ink">
               <button
@@ -102,7 +128,7 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
                 {plate.title}
               </button>
             </h3>
-            <p className="plate-body-copy text-ink mb-3">{plate.summary}</p>
+            <p className="plate-body-copy text-ink mb-3">{plate.caption}</p>
             <ol className="plate-diagram-callouts">
               {plate.callouts?.map((callout) => (
                 <li key={callout.index} className="plate-diagram-callout">
@@ -128,19 +154,15 @@ function PlateComposition({ plate, onOpen }: PlateCompositionProps) {
                 {plate.title}
               </button>
             </h3>
-            <p className="plate-body-copy text-ink mb-3">{plate.summary}</p>
-            <dl className="plate-index-table">
-              {plate.indexRows?.map((row) => (
-                <div key={row.key} className="plate-index-row">
-                  <dt className="plate-mono text-graphite">{row.key}</dt>
-                  <dd className="plate-index-val text-ink">{row.value}</dd>
-                </div>
+            <ul className="plate-index-list">
+              {plate.points.map((point) => (
+                <li key={point} className="plate-index-item text-ink">
+                  {point}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
-          <div className="plate-screenshot bg-bone-deep border border-rule">
-            <span className="plate-mono text-graphite">[SCREENSHOT]</span>
-          </div>
+          <PlateCover plate={plate} surfaceClass="plate-cover--bone" />
         </div>
       )
   }
@@ -229,7 +251,7 @@ export function Plates() {
       </h2>
 
       <div className="plates-stack">
-        {PLATES.map((plate, index) => (
+        {(PLATES as readonly Plate[]).map((plate, index) => (
           <Fragment key={plate.id}>
             <div id={plate.id} tabIndex={-1} className="plate-anchor" aria-hidden="true" />
             <article
@@ -240,42 +262,42 @@ export function Plates() {
               style={{ zIndex: index + 1 }}
               className="plate-sheet"
             >
-            {index < PLATES.length - 1 && (
-              <div
-                ref={(el) => {
-                  dimRefs.current[index] = el
-                }}
-                className="plate-dim"
-                aria-hidden="true"
-              />
-            )}
+              {index < PLATES.length - 1 && (
+                <div
+                  ref={(el) => {
+                    dimRefs.current[index] = el
+                  }}
+                  className="plate-dim"
+                  aria-hidden="true"
+                />
+              )}
 
-            <div className="plate-frame">
-              <span className="plate-crop plate-crop--tl" aria-hidden="true" />
-              <span className="plate-crop plate-crop--tr" aria-hidden="true" />
-              <span className="plate-crop plate-crop--bl" aria-hidden="true" />
-              <span className="plate-crop plate-crop--br" aria-hidden="true" />
+              <div className="plate-frame">
+                <span className="plate-crop plate-crop--tl" aria-hidden="true" />
+                <span className="plate-crop plate-crop--tr" aria-hidden="true" />
+                <span className="plate-crop plate-crop--bl" aria-hidden="true" />
+                <span className="plate-crop plate-crop--br" aria-hidden="true" />
 
-              <header className="plate-meta-row">
-                <span className="plate-mono plate-mono-muted">{plate.number}</span>
-                <span className="plate-mono plate-mono-muted">
-                  {plate.year} · {plate.category}
-                </span>
-              </header>
+                <header className="plate-meta-row">
+                  <span className="plate-mono plate-mono-muted">{plate.number}</span>
+                  <span className="plate-mono plate-mono-muted">
+                    {plate.status ? `${plate.category} · ${plate.status}` : plate.category}
+                  </span>
+                </header>
 
-              <PlateComposition
-                plate={plate}
-                onOpen={(opener) => {
-                  openerRef.current = opener
-                  setOpenIndex(index)
-                }}
-              />
+                <PlateComposition
+                  plate={plate}
+                  onOpen={(opener) => {
+                    openerRef.current = opener
+                    setOpenIndex(index)
+                  }}
+                />
 
-              <footer className="plate-caption-row">
-                <p className="plate-mono plate-mono-muted m-0">{plate.caption}</p>
-              </footer>
-            </div>
-          </article>
+                <footer className="plate-caption-row">
+                  <p className="plate-mono plate-mono-muted m-0">{plate.caption}</p>
+                </footer>
+              </div>
+            </article>
           </Fragment>
         ))}
       </div>

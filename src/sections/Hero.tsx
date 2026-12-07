@@ -37,7 +37,7 @@ export function Hero() {
         <div className="hero-apparatus-meta">
           <span>Specimen No. 01</span>
           <span>Edition 2026</span>
-          <span>[COPY: one-line caption]</span>
+          <span>Third-year Electronics &amp; Telecommunication student, building for the web.</span>
           <span>Software · Web · UI/UX · Creative coding</span>
         </div>
 

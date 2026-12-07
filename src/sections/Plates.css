@@ -216,12 +216,89 @@
   cursor: pointer;
 }
 
-.plate-screenshot {
+.plate-cover {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
   min-height: 168px;
   padding: 24px;
+  border: 1px solid var(--color-rule);
+}
+
+.plate-cover--bone {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  border-color: var(--color-rule);
+}
+
+.plate-cover--bone-deep {
+  background-color: var(--color-bone-deep);
+  color: var(--color-ink);
+  border-color: var(--color-rule);
+}
+
+.plate-cover--ultramarine {
+  background-color: var(--color-ultramarine);
+  color: var(--color-bone);
+  border-color: var(--color-bone);
+}
+
+.plate-cover--ink {
+  min-height: 520px;
+  background-color: var(--color-prussian);
+  color: var(--color-bone);
+  border-color: var(--color-graphite);
+}
+
+.plate-cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.plate-cover-numeral {
+  font-family: var(--font-display);
+  font-weight: 100;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+
+.plate-cover-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.plate-cover-stack-item {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.plate-cover-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plate-cover-point {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.plate-cover--ink .plate-cover-point {
+  color: var(--color-ash);
 }
 
 /* Composition 01: Headline */
@@ -241,8 +318,8 @@
 }
 
 .plate-headline-poster {
-  font-size: clamp(2.75rem, 10.5vw, 9.5rem);
-  white-space: nowrap;
+  font-size: clamp(2.25rem, 6.2vw, 5.5rem);
+  overflow-wrap: break-word;
 }
 
 .plate-headline-lower {
@@ -301,11 +378,6 @@
 .plate-scroll-sheet {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 760px;
-  padding: 24px;
-  border: 1px solid var(--color-graphite);
-  background-color: var(--color-prussian);
 }
 
 /* Composition 04: Diagram (Bone Deep) */
@@ -350,25 +422,20 @@
   margin-bottom: 16px;
 }
 
-.plate-index-table {
+.plate-index-list {
   margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--color-rule);
 }
 
-.plate-index-row {
-  display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: 16px;
+.plate-index-item {
   padding-block: 16px;
   border-bottom: 1px solid var(--color-rule);
-  align-items: baseline;
-}
-
-.plate-index-val {
-  margin: 0;
   font-family: var(--font-serif);
+  font-weight: 400;
   font-size: 17px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 @media (min-width: 768px) {
@@ -398,7 +465,7 @@
     gap: 24px;
   }
 
-  .plate-screenshot {
+  .plate-cover {
     min-height: 272px;
   }
 }
@@ -419,7 +486,7 @@
     gap: 40px;
   }
 
-  .plate-screenshot {
+  .plate-cover {
     min-height: 360px;
   }
 }

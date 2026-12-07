@@ -130,7 +130,7 @@ export function CharacterSet() {
                     </h3>
                   </div>
 
-                  {!skill.proofPending && <span className="charset-leader" aria-hidden="true" />}
+                  {skill.usedIn.length > 0 && <span className="charset-leader" aria-hidden="true" />}
                 </div>
 
                 <div
@@ -142,9 +142,7 @@ export function CharacterSet() {
                   <p className="charset-note">{skill.note}</p>
 
                   <div className="charset-refs charset-mono">
-                    {skill.proofPending ? (
-                      <span>Projects: to confirm</span>
-                    ) : (
+                    {skill.usedIn.length > 0 && (
                       <>
                         <span>Used in:</span>
                         {skill.usedIn.map((plateId, refIndex) => (

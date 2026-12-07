@@ -171,6 +171,31 @@
   line-height: 1.55;
 }
 
+.plate-dialog-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plate-dialog-callouts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid currentColor;
+}
+
+.plate-dialog-callout {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid currentColor;
+  align-items: baseline;
+}
+
 .plate-dialog-quote {
   margin: 0;
   padding-left: 24px;
