@@ -1,0 +1,64 @@
+.hero-section {
+  position: relative;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero-apparatus {
+  position: absolute;
+  left: clamp(24px, 5.5vmin, 56px);
+  right: clamp(124px, 14vw, 160px);
+  bottom: clamp(44px, 6.5vmin, 64px);
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+}
+
+.hero-apparatus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.hero-next-button {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-bone);
+  background-color: transparent;
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-next-button:hover {
+  background-color: var(--color-bone);
+  color: var(--color-ultramarine);
+}
+
+@media (min-width: 768px) {
+  .hero-apparatus {
+    right: clamp(96px, 10vw, 144px);
+  }
+}

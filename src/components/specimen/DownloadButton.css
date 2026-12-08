@@ -1,0 +1,118 @@
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background-color: var(--btn-bg, var(--color-bone));
+  color: var(--btn-fg, var(--color-ink));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.download-btn-mask {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+}
+
+.download-btn-line {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.download-btn-arrow-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.1em;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.download-btn-arrow {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+.download-btn-arrow--in {
+  transform: translateY(-120%);
+}
+
+.download-btn-mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background-color: var(--color-vermilion);
+}
+
+.download-btn:focus-visible {
+  outline: 2px solid var(--btn-fg, var(--color-ink));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .download-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--btn-fg, var(--color-ink));
+    transform: translateY(101%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .download-btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .download-btn:hover .download-btn-mask {
+    color: var(--btn-bg, var(--color-bone));
+  }
+
+  .download-btn:hover .download-btn-arrow--out {
+    transform: translateY(120%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .download-btn:hover .download-btn-arrow--in {
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-btn::before,
+  .download-btn-arrow--in {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .download-btn:hover {
+      background-color: var(--btn-fg, var(--color-ink));
+      color: var(--btn-bg, var(--color-bone));
+    }
+
+    .download-btn:hover .download-btn-arrow--out {
+      transform: none;
+    }
+  }
+}

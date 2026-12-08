@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  /* Reset default Tailwind color palette so only brand tokens exist */
+  --color-*: initial;
+  --color-bone: #EFEBE1;
+  --color-bone-deep: #E3DECF;
+  --color-rule: #CFC9BB;
+  --color-pencil: #6B665C;
+  --color-graphite: #3A3733;
+  --color-ink: #121110;
+  --color-ink-soft: #1E1C1A;
+  --color-prussian: #0C1A33;
+  --color-ash: #A8A296;
+  --color-ultramarine: #1F2BE0;
+  --color-vermilion: #FF4A1C;
+
+  /* Breakpoints: mobile <768, tablet 768..1199, desktop >=1200 */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-xl: 1200px;
+
+  /* Allowed spacing multipliers: 1, 2, 3, 5, 8, 13, 21, 34 (= 8, 16, 24, 40, 64, 104, 168, 272px). No other multipliers may be used; Tailwind cannot enforce this. */
+  --spacing: 8px;
+
+  /* Strict zero radius across the specimen */
+  /* rounded-full and border-radius 50% remain available for genuine circles; everything else is square. */
+  --radius-*: initial;
+  --radius: 0px;
+
+  /* Font stacks matching exact Fontsource family names */
+  --font-display: "Anybody Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  color-scheme: light;
+
+  /* shadcn/ui CSS variables mapped onto specimen tokens */
+  --background: var(--color-bone);
+  --foreground: var(--color-ink);
+  --card: var(--color-bone-deep);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-bone);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-foreground: var(--color-bone);
+  --secondary: var(--color-bone-deep);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-bone-deep);
+  --muted-foreground: var(--color-pencil);
+  --accent: var(--color-ultramarine);
+  --accent-foreground: var(--color-bone);
+  --destructive: var(--color-vermilion);
+  --destructive-foreground: var(--color-ink);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-ink);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-synthesis: none;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-ultramarine);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  [data-surface="ink"] :focus-visible,
+  [data-surface="ultramarine"] :focus-visible,
+  .surface-ink :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: var(--spacing);
+    left: var(--spacing);
+    z-index: 9999;
+    padding: var(--spacing) calc(var(--spacing) * 2);
+    background-color: var(--color-prussian);
+    color: var(--color-bone);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+.rdf-root.footer-bleed {
+  --rdf-pad: clamp(24px, 6vw, 96px);
+}
+
+.rdf-root.footer-bleed .rdf-frame::before,
+.rdf-root.footer-bleed .rdf-frame::after {
+  display: none;
+}
+
+.rdf-root.footer-bleed .rdf-logo {
+  min-height: 44px;
+}
+
+.rdf-root.footer-bleed .rdf-col h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link {
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link[href^="mailto:"] {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.rdf-root.footer-bleed .rdf-link:hover {
+  color: var(--color-ultramarine);
+}
+
+.rdf-root.footer-bleed .rdf-link:hover::before {
+  background-color: var(--color-ultramarine);
+}
+
+.rdf-root.footer-bleed .rdf-social a {
+  width: 44px;
+  height: 44px;
+}
+
+.rdf-root.footer-bleed .footer-contact-actions {
+  --btn-fg: var(--color-ink);
+  --btn-bg: var(--color-bone);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.rdf-root.footer-bleed .footer-contact-actions > * {
+  width: 100%;
+  max-width: 240px;
+}
+
+.rdf-root.footer-bleed .rdf-bar {
+  padding-right: 104px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdf-root.footer-bleed .rdf-link:focus-visible,
+.rdf-root.footer-bleed .rdf-logo:focus-visible,
+.rdf-root.footer-bleed .rdf-social a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .rdf-root.footer-bleed .rdf-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-right: 104px;
+  }
+}
+
+@media (min-width: 768px) {
+  .rdf-root.footer-bleed .rdf-bar {
+    padding-right: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
